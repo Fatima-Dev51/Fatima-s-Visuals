@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fatima's Visuals - DSA Visualizer</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="top-nav-wrap">
+  <nav class="pill-nav">
+    <div class="logo">FATIMA'S <span>VISUALS</span></div>
+    <div class="navlinks">
+      <button onclick="show('home')" class="active">Home</button>
+      <button onclick="show('arrays')">Arrays</button>
+      <button onclick="show('lists')">Lists</button>
+      <button onclick="show('linked')">Linked Lists</button>
+      <button onclick="show('stack')">Stack</button>
+      <button onclick="show('queue')">Queue</button>
+      <button onclick="show('tree')">Trees</button>
+      <button onclick="show('graph')">Graphs</button>
+      <button onclick="show('hashing')">Hashing</button>
+      <button onclick="show('sort')">Sorting</button>
+      <button onclick="show('search')">Searching</button>
+      <button onclick="show('race')">Race Arena</button>
+      <button onclick="show('learn')">Learning Center</button>
+      <button onclick="toggleTheme()">🌙 Theme</button>
+    </div>
+  </nav>
+</div>
+
+<!-- HOME -->
+<section id="home" class="page active">
+  <div class="landing">
+    <div>
+      <span class="mini-chip">DATA STRUCTURES & ALGORITHMS</span>
+      <h1>Learn DSA<br>Visually.</h1>
+      <p class="landing-sub">Arrays se Graphs tak, har topic live visual ke saath. Value daalo, button dabao, aur dekho andar kya hota hai.</p>
+      <div class="row">
+        <button class="btn bigbtn" onclick="show('arrays')">▶ Start Learning</button>
+        <button class="btn-cyan bigbtn" onclick="show('race')">🏁 Race Arena</button>
+      </div>
+      <div class="stats">
+        <div><b>10+</b>Topics</div>
+        <div><b>30+</b>Visuals</div>
+        <div><b>O(n)</b>Complexities</div>
+      </div>
+    </div>
+    <div class="glass tree-demo">
+      <h3>🌳 Live Preview</h3>
+      <div class="t-row"><div class="t-node glow">50</div></div>
+      <div class="t-row"><div class="t-node">30</div><div class="t-node">70</div></div>
+      <div class="t-row"><div class="t-node small">20</div><div class="t-node small">40</div><div class="t-node small">60</div><div class="t-node small">80</div></div>
+      <p class="muted">BST • AVL • Graphs • Hashing</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <h2>Choose a Topic</h2>
+    <div class="grid3">
+      <div class="glass card" onclick="show('arrays')"><h3>📦 Arrays</h3><p class="muted">1D, 2D, Insert, Delete, Search</p><span class="mini-chip">O(1) Access</span></div>
+      <div class="glass card" onclick="show('lists')"><h3>📋 Lists</h3><p class="muted">Dynamic List Operations</p><span class="mini-chip purple">Dynamic</span></div>
+      <div class="glass card" onclick="show('linked')"><h3>🔗 Linked Lists</h3><p class="muted">Singly, Doubly, Circular</p><span class="mini-chip">Circle Visual</span></div>
+      <div class="glass card" onclick="show('stack')"><h3>🥞 Stack</h3><p class="muted">Push, Pop, Peek - LIFO</p><span class="mini-chip purple">LIFO</span></div>
+      <div class="glass card" onclick="show('queue')"><h3>🚶 Queue</h3><p class="muted">Linear, Circular, Priority, Deque</p><span class="mini-chip">FIFO</span></div>
+      <div class="glass card" onclick="show('tree')"><h3>🌳 Trees</h3><p class="muted">BST, AVL, Binary, General</p><span class="mini-chip purple">LL RR LR RL</span></div>
+      <div class="glass card" onclick="show('graph')"><h3>🕸️ Graphs</h3><p class="muted">Types, Traversal, MST, Shortest Path</p><span class="mini-chip">Drag Nodes</span></div>
+      <div class="glass card" onclick="show('hashing')"><h3>#️⃣ Hashing</h3><p class="muted">Chaining, Probing, Rehashing</p><span class="mini-chip purple">O(1)</span></div>
+      <div class="glass card" onclick="show('sort')"><h3>📊 Sorting</h3><p class="muted">Bubble, Merge, Quick, Heap</p><span class="mini-chip">6 Algorithms</span></div>
+      <div class="glass card" onclick="show('search')"><h3>🔍 Searching</h3><p class="muted">Linear vs Binary</p><span class="mini-chip purple">O(log n)</span></div>
+      <div class="glass card" onclick="show('race')"><h3>🏁 Race Arena</h3><p class="muted">Sorting Algorithms ki Race</p><span class="mini-chip">Live Race</span></div>
+      <div class="glass card" onclick="show('learn')"><h3>🎓 Learning Center</h3><p class="muted">Notes, Quiz, Code, Complexity</p><span class="mini-chip purple">Exam Ready</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ARRAYS -->
+<section id="arrays" class="page"><div class="wrap">
+<button class="btn-cyan" onclick="show('home')">← Dashboard</button><h1>📦 Arrays</h1>
+<div class="grid2 big">
+<div class="glass">
+<label>Array Type</label>
+<select id="arrType" onchange="renderArray()"><option value="1d">1D Array</option><option value="2d">2D Array</option></select>
+<label>Value</label><input id="arrVal" type="number" placeholder="e.g. 50">
+<label>Index</label><input id="arrIndex" type="number" placeholder="e.g. 2">
+<div class="row"><button class="btn" onclick="arrInsert()">Insert</button><button class="btn-cyan" onclick="arrDelete()">Delete</button><button class="btn-cyan" onclick="arrSearch()">Search</button><button class="btn-cyan" onclick="arrClear()">Clear</button></div>
+<label>✨ Bulk Insert</label><input id="arrBulk" value="10, 20, 30, 40">
+<button class="btn full" onclick="arrBulkInsert()">➕ Insert All</button>
+<p id="arrMsg"></p><div class="info">Access O(1) | Search O(n) | Insert/Delete O(n) shifting ki wajah se.</div>
+</div>
+<div class="glass"><h3>Array Visual</h3><div id="arrBox" class="list-visual big-list"></div><p id="arrResult" class="log"></p></div>
+</div></div></section>
+
+<!-- LISTS -->
+<section id="lists" class="page"><div class="wrap">
+<button class="btn-cyan" onclick="show('home')">← Dashboard</button><h1>📋 Lists</h1>
+<div class="grid2 big">
+<div class="glass">
+<label>Value</label><input id="listVal" placeholder="e.g. Mango">
+<label>Index</label><input id="listIndex" type="number" placeholder="e.g. 1">
+<div class="row"><button class="btn" onclick="listInsert()">Insert</button><button class="btn-cyan" onclick="listDelete()">Delete</button><button class="btn-cyan" onclick="listSearch()">Search</button><button class="btn-cyan" onclick="listClear()">Clear</button></div>
+<label>✨ Bulk Insert</label><input id="listBulk" value="Apple, Mango, Banana">
+<button class="btn full" onclick="listBulkInsert()">➕ Insert All</button>
+<p id="listMsg"></p><div class="info">List dynamic hoti hai, size khud barhta hai.</div>
+</div>
+<div class="glass"><h3>List Visual</h3><div id="listBox" class="list-visual big-list"></div><p id="listResult" class="log"></p></div>
+</div></div></section>
+
+<!-- LINKED LISTS -->
+<section id="linked" class="page"><div class="wrap">
+<button class="btn-cyan" onclick="show('home')">← Dashboard</button><h1>🔗 Linked Lists</h1>
+<div class="grid2 big">
+<div class="glass">
+<label>List Type</label>
+<select id="llType" onchange="renderLL()">
+<option value="singly">Singly Linked List</option>
+<option value="doubly">Doubly Linked List</option>
+<option value="csingly">Circular Singly Linked List</option>
+<option value="cdoubly">Circular Doubly Linked List</option>
+</select>
+<label>Value</label><input id="llVal" placeholder="e.g. 50">
+<div class="row"><button class="btn" onclick="llInsertHead()">Insert Head</button><button class="btn" onclick="llInsertTail()">Insert Tail</button><button class="btn-cyan" onclick="llDelete()">Delete</button><button class="btn-cyan" onclick="llSearch()">Search</button><button class="btn-cyan" onclick="llClear()">Clear</button></div>
+<label>✨ Bulk Insert</label><input id="llBulk" value="10, 20, 30, 40">
+<button class="btn full" onclick="llBulkInsert()">➕ Insert All</button>
+<p id="llMsg"></p>
+<div class="info"><b>Circular:</b> Last node wapis HEAD ko point karta hai, is liye real circle banta hai. NULL nahi hota.</div>
+</div>
+<div class="glass"><h3 id="llTitle">Singly Linked List</h3><div id="llBox" class="list-visual big-list"></div><p id="llResult" class="log"></p></div>
+</div></div></section>
+
+<!-- STACK -->
+<section id="stack" class="page"><div class="wrap">
+<button class="btn-cyan" onclick="show('home')">← Dashboard</button><h1>🥞 Stack</h1>
+<div class="grid2 big">
+<div class="glass">
+<label>Stack Type</label>
+<select id="stackType" onchange="renderStack()"><option value="array">Array-Based Stack</option><option value="linked">Linked-Based Stack</option></select>
+<label>Capacity (Array-Based)</label><input id="stackCap" type="number" value="5">
+<label>Value</label><input id="stackVal" placeholder="e.g. 50">
+<div class="row"><button class="btn" onclick="pushStack()">Push</button><button class="btn-cyan" onclick="popStack()">Pop</button><button class="btn-cyan" onclick="peekStack()">Peek</button><button class="btn-cyan" onclick="clearStack()">Clear</button></div>
+<label>✨ Bulk Push</label><input id="stBulk" value="10, 20, 30">
+<button class="btn full" onclick="bulkStack()">➕ Push All</button>
+<p id="stackMsg"></p><div class="info">LIFO: Last In First Out. Push/Pop/Peek sab O(1).</div>
+</div>
+<div class="glass stack-container"><h3>Stack Visual</h3><div id="stackBox" class="stack-visual"></div><div class="stack-base">⬛ BASE</div><p id="stackResult" class="log"></p></div>
+</div></div></section>
+
+<!-- QUEUE -->
+<section id="queue" class="page"><div class="wrap">
+<button class="btn-cyan" onclick="show('home')">← Dashboard</button><h1>🚶 Queue</h1>
+<div class="grid2 big">
+<div class="glass">
+<label>Queue Type</label>
+<select id="qType" onchange="renderQueue()"><option value="linear">Linear Queue</option><option value="circular">Circular Queue</option><option value="priority">Priority Queue</option><option value="deque">Deque</option></select>
+<label>Value</label><input id="qVal" placeholder="e.g. Ali">
+<label>Priority (Priority Queue)</label><input id="qPriority" type="number" value="1">
+<div class="row"><button class="btn" onclick="enqueue()">Enqueue</button><button class="btn-cyan" onclick="dequeue()">Dequeue</button><button class="btn-cyan" onclick="peekQueue()">Peek</button><button class="btn-cyan" onclick="clearQueue()">Clear</button></div>
+<label>✨ Bulk Enqueue</label><input id="qBulk" value="Ali, Ahmed, Sara">
+<button class="btn full" onclick="bulkQ()">➕ Enqueue All</button>
+<p id="qMsg"></p><div class="info">FIFO: First In First Out. Enqueue REAR par, Dequeue FRONT se.</div>
+</div>
+<div class="glass"><h3>Queue Visual</h3><div class="queue-container"><div class="q-label">FRONT →</div><div id="queueBox" class="queue-visual"></div><div class="q-label">← REAR</div></div><p id="queueResult" class="log"></p></div>
+</div></div></section>
+
+<!-- TREES - TUMHARA ORIGINAL DASHBOARD -->
+<section id="tree" class="page"><div class="wrap">
+<button class="btn-cyan" onclick="show('home')">← Dashboard</button><h1>🌳 Trees</h1>
+<div class="grid3">
+<div class="glass card" onclick="show('treeGeneral')"><h3>🌲 General Tree</h3><p class="muted">Parent → Children</p><span class="mini-chip">Many Children</span></div>
+<div class="glass card" onclick="show('treeBinary')"><h3>🌿 Binary Tree</h3><p class="muted">Max 2 Children</p><span class="mini-chip purple">Level Order</span></div>
+<div class="glass card" onclick="show('treeBST')"><h3>🔍 Binary Search Tree</h3><p class="muted">Left &lt; Root &lt; Right</p><span class="mini-chip">O(log n)</span></div>
+<div class="glass card" onclick="show('treeAVL')"><h3>⚖️ AVL Tree</h3><p class="muted">Self Balancing, BF -1,0,1</p><span class="mini-chip purple">Rotations</span></div>
+<div class="glass card" onclick="show('treeTraversal')"><h3>🔄 Tree Traversals</h3><p class="muted">Inorder, Preorder, Postorder, Level</p><span class="mini-chip">4 Ways</span></div>
+<div class="glass card" onclick="show('treeHeap')"><h3>🏔️ Heap Tree</h3><p class="muted">Max-Heap / Min-Heap</p><span class="mini-chip purple">Heap Sort</span></div>
+</div></div></section>
+
+<!-- GENERAL TREE -->
+<section id="treeGeneral" class="page"><div class="wrap">
+<button class="btn-cyan" onclick="show('tree')">← Trees</button><h1>🌲 General Tree</h1>
+<div class="grid2 big">
+<div class="glass">
+<label>Parent</label><input id="gtParent" placeholder="e.g. A">
+<label>Children (Bulk)</label><input id="gtBulk" placeholder="e.g. B,C,D">
+<div class="row"><button class="btn" onclick="addGeneral()">Add Child</button><button class="btn-cyan" onclick="bulkGeneral()">➕ Add All</button><button class="btn-cyan" onclick="clearGeneral()">Clear</button></div>
+<p id="gtMsg"></p><div class="info">General Tree me ek node ke kitne bhi children ho sakte hain.</div>
+</div>
+<div class="glass"><h3>General Tree Visual</h3><div id="gtBox" class="treebox"></div><p id="gtResult" class="log"></p></div>
+</div></div></section>
+
+<!-- BINARY TREE -->
+<section id="treeBinary" class="page"><div class="wrap">
+<button class="btn-cyan" onclick="show('tree')">← Trees</button><h1>🌿 Binary Tree</h1>
+<div class="grid2 big">
+<div class="glass">
+<label>Value</label><input id="btVal" type="number" placeholder="e.g. 50">
+<div class="row"><button class="btn" onclick="insertBinary()">Insert</button><button class="btn-cyan" onclick="searchBinary()">Search</button><button class="btn-cyan" onclick="clearBinary()">Clear</button></div>
+<label>✨ Bulk Insert</label><input id="btBulk" value="50, 30, 70, 20, 40">
+<button class="btn full" onclick="bulkBinaryTree()">➕ Insert All</button>
+<p id="btMsg"></p><div class="info">Binary Tree me max 2 children hote hain.</div>
+</div>
+<div class="glass"><h3>Binary Tree Visual</h3><div id="btBox" class="treebox"></div><p id="btResult" class="log"></p></div>
+</div></div></section>
+
+<!-- BST -->
+<section id="treeBST" class="page"><div class="wrap">
+<button class="btn-cyan" onclick="show('tree')">← Trees</button><h1>🔍 Binary Search Tree</h1>
+<div class="grid2 big">
+<div class="glass">
+<label>Value</label><input id="bstVal" type="number" placeholder="e.g. 50">
+<div class="row"><button class="btn" onclick="insertBST()">Insert</button><button class="btn-cyan" onclick="deleteBST()">Delete</button><button class="btn-cyan" onclick="searchBST()">Search</button><button class="btn-cyan" onclick="clearBST()">Clear</button></div>
+<label>✨ Bulk Insert</label><input id="bstBulk" value="50, 30, 70, 20, 40, 60, 80">
+<button class="btn full" onclick="bulkBSTInsert()">➕ Insert All</button>
+<p id="bstMsg"></p>
+<div class="row"><button class="btn-cyan" onclick="bstTrav('in')">Inorder</button><button class="btn-cyan" onclick="bstTrav('pre')">Preorder</button><button class="btn-cyan" onclick="bstTrav('post')">Postorder</button><button class="btn-cyan" onclick="bstTrav('level')">Level Order</button></div>
+<div class="info">BST: Left &lt; Root &lt; Right. Inorder hamesha sorted aayega.</div>
+</div>
+<div class="glass"><h3>BST Visual</h3><div id="bstBox" class="treebox"></div><p id="bstResult" class="log"></p></div>
+</div></div></section>
+
+<!-- AVL -->
+<section id="treeAVL" class="page"><div class="wrap">
+<button class="btn-cyan" onclick="show('tree')">← Trees</button><h1>⚖️ AVL Tree</h1>
+<div class="grid2 big">
+<div class="glass">
+<label>Value</label><input id="avlVal" type="number" placeholder="e.g. 50">
+<div class="row"><button class="btn" onclick="insertAVL()">Insert</button><button class="btn-cyan" onclick="deleteAVL()">Delete</button><button class="btn-cyan" onclick="searchAVL()">Search</button><button class="btn-cyan" onclick="clearAVL()">Clear</button></div>
+<label>✨ Bulk Insert</label><input id="avlBulk" value="10, 20, 30, 40, 50">
+<button class="btn full" onclick="bulkAVLInsert()">➕ Insert All</button>
+<p id="avlMsg"></p>
+<h3>🔄 Rotation Demo</h3>
+<div class="row"><button class="btn" onclick="avlRotationDemo('LL')">LL 30,20,10</button><button class="btn" onclick="avlRotationDemo('RR')">RR 10,20,30</button><button class="btn-cyan" onclick="avlRotationDemo('LR')">LR 30,10,20</button><button class="btn-cyan" onclick="avlRotationDemo('RL')">RL 10,30,20</button></div>
+<div class="info">BF = H(Left) - H(Right), sirf -1, 0, 1. LL=Right, RR=Left, LR=Left+Right, RL=Right+Left</div>
+<p class="log">Root BF: <span id="avlBF">-</span> | Rotation: <span id="avlRot">None</span></p>
+</div>
+<div class="glass"><h3>AVL Visual</h3><div id="avlBox" class="treebox"></div><p id="avlResult" class="log"></p><div class="info" id="avlSteps">Steps yahan ayengi.</div></div>
+</div></div></section>
+
+<!-- TREE TRAVERSAL -->
+<section id="treeTraversal" class="page"><div class="wrap">
+<button class="btn-cyan" onclick="show('tree')">← Trees</button><h1>🔄 Tree Traversals</h1>
+<div class="grid2 big">
+<div class="glass">
+<label>Value</label><input id="trVal" type="number" placeholder="e.g. 50">
+<div class="row"><button class="btn" onclick="insertTrav()">Insert</button><button class="btn-cyan" onclick="clearTrav()">Clear</button></div>
+<label>✨ Bulk Insert</label><input id="trBulk" value="50, 30, 70, 20, 40, 60, 80">
+<button class="btn full" onclick="bulkTrav()">➕ Insert All</button>
+<div class="row"><button class="btn-cyan" onclick="travAll('in')">Inorder</button><button class="btn-cyan" onclick="travAll('pre')">Preorder</button><button class="btn-cyan" onclick="travAll('post')">Postorder</button><button class="btn-cyan" onclick="travAll('level')">Level Order</button></div>
+<p id="trMsg"></p>
+<div class="info"><b>Inorder:</b> Left - Root - Right<br><b>Preorder:</b> Root - Left - Right<br><b>Postorder:</b> Left - Right - Root<br><b>Level:</b> Upar se neeche, ek ek level</div>
+</div>
+<div class="glass"><h3>Traversal Visual</h3><div id="trBox" class="treebox"></div><p id="trResult" class="log"></p><div id="trSteps" class="info"></div></div>
+</div></div></section>
+
+<!-- HEAP -->
+<section id="treeHeap" class="page"><div class="wrap">
+<button class="btn-cyan" onclick="show('tree')">← Trees</button><h1>🏔️ Heap Tree</h1>
+<div class="grid2 big">
+<div class="glass">
+<label>Heap Type</label>
+<select id="heapType"><option value="max">Max-Heap</option><option value="min">Min-Heap</option></select>
+<label>Value</label><input id="heapVal" type="number" placeholder="e.g. 50">
+<div class="row"><button class="btn" onclick="insertHeap()">Insert</button><button class="btn-cyan" onclick="extractHeap()">Extract Root</button><button class="btn-cyan" onclick="clearHeap()">Clear</button></div>
+<label>✨ Bulk Insert</label><input id="heapBulk" value="50, 30, 70, 20, 40">
+<button class="btn full" onclick="bulkHeap()">➕ Insert All</button>
+<p id="heapMsg"></p><div class="info">Max-Heap me Root sab se bara, Min-Heap me Root sab se chota.</div>
+</div>
+<div class="glass"><h3>Heap Visual</h3><div id="heapBox" class="treebox"></div><p id="heapResult" class="log"></p></div>
+</div></div></section>
+
+<!-- GRAPH - TUMHARA ORIGINAL DASHBOARD -->
+<section id="graph" class="page"><div class="wrap">
+<button class="btn-cyan" onclick="show('home')">← Dashboard</button><h1>🕸️ Graphs</h1>
+<div class="grid3">
+<div class="glass card" onclick="show('graphTypes')"><h3>🕸️ Graph Types</h3><p class="muted">Directed, Undirected, Weighted</p><span class="mini-chip">Types</span></div>
+<div class="glass card" onclick="show('graphTraversal')"><h3>🔄 Graph Traversal</h3><p class="muted">BFS, DFS</p><span class="mini-chip purple">BFS / DFS</span></div>
+<div class="glass card" onclick="show('graphShortest')"><h3>📍 Shortest Path</h3><p class="muted">Dijkstra, Bellman-Ford, Floyd</p><span class="mini-chip">Shortest</span></div>
+<div class="glass card" onclick="show('graphMST')"><h3>🌲 Minimum Spanning Tree</h3><p class="muted">Kruskal, Prim</p><span class="mini-chip purple">MST</span></div>
+<div class="glass card" onclick="show('graphRepr')"><h3>📋 Graph Representation</h3><p class="muted">Matrix vs List</p><span class="mini-chip">Matrix</span></div>
+<div class="glass card" onclick="show('graphTopo')"><h3>📐 Topological Sort</h3><p class="muted">DAG Order</p><span class="mini-chip purple">DAG</span></div>
+</div></div></section>
+
+<!-- GRAPH TYPES -->
+<section id="graphTypes" class="page"><div class="wrap">
+<button class="btn-cyan" onclick="show('graph')">← Graphs</button><h1>🕸️ Graph Types</h1>
+<div class="grid2 big">
+<div class="glass">
+<label>Graph Type</label>
+<select id="gType" onchange="drawGraph('graphCanvas',[])"><option value="undirected">Undirected</option><option value="directed">Directed</option><option value="weighted">Weighted</option></select>
+<label>Add Vertex</label><input id="gNode" placeholder="e.g. E">
+<button class="btn full" onclick="addGraphNode()">+ Add Vertex</button>
+<label>Add Edge (A-B or A-B:5)</label><input id="gEdge" placeholder="A-B:5">
+<button class="btn full" onclick="addGraphEdge()">+ Add Edge</button>
+<label>✨ Bulk Vertices</label><input id="gBulkNodes" value="A, B, C, D, E">
+<button class="btn full" onclick="bulkGraphNodes()">➕ Add All Vertices</button>
+<label>✨ Bulk Edges</label><input id="gBulkEdges" value="A-B:4, A-C:2, B-C:1, B-D:5, C-D:8, C-E:10, D-E:2">
+<button class="btn full" onclick="bulkGraphEdges()">➕ Add All Edges</button>
+<button class="sample-btn" onclick="sampleGraph()">📋 Load Sample Graph</button>
+<button class="btn-cyan full" onclick="clearGraph()">Clear</button>
+<p id="gMsg"></p>
+</div>
+<div class="glass"><h3>Graph Visual - Node Drag Karo</h3><canvas id="graphCanvas" width="560" height="380" style="width:100%;background:rgba(0,0,0,.3);border-radius:16px;cursor:grab"></canvas><p id="gResult" class="log"></p></div>
+</div></div></section>
+
+<!-- GRAPH TRAVERSAL -->
+<section id="graphTraversal" class="page"><div class="wrap">
+<button class="btn-cyan" onclick="show('graph')">← Graphs</button><h1>🔄 Graph Traversal</h1>
+<div class="grid2 big">
+<div class="glass">
+<label>Start Vertex</label><input id="gStart2" value="A">
+<div class="row"><button class="btn" onclick="runBFS2()">BFS</button><button class="btn-cyan" onclick="runDFS2()">DFS</button><button class="btn-cyan" onclick="sampleGraph2()">📋 Sample Graph</button><button class="btn-cyan" onclick="clearGraph2()">Clear</button></div>
+<label>Add Edge</label><input id="gEdge2" placeholder="A-B:5">
+<button class="btn full" onclick="addEdge2()">+ Add Edge</button>
+<p id="gMsg2"></p><div class="info">BFS = Queue, Level by Level. DFS = Stack, Depth me. Dono O(V+E).</div>
+</div>
+<div class="glass"><h3>Traversal Visual</h3><canvas id="graphCanvasTrav" width="560" height="380" style="width:100%;background:rgba(0,0,0,.3);border-radius:16px"></canvas><p id="gOrder2" class="log"></p><div id="gStepsTrav" class="info"></div></div>
+</div></div></section>
+
+<!-- GRAPH SHORTEST -->
+<section id="graphShortest" class="page"><div class="wrap">
+<button class="btn-cyan" onclick="show('graph')">← Graphs</button><h1>📍 Shortest Path</h1>
+<div class="grid2 big">
+<div class="glass">
+<label>Algorithm</label>
+<select id="spAlgo"><option value="dijkstra">Dijkstra</option><option value="bellman">Bellman-Ford</option><option value="floyd">Floyd-Warshall</option></select>
+<label>Start Vertex</label><input id="spStart" value="A">
+<div class="row"><button class="btn" onclick="runShortest()">▶ Run</button><button class="btn-cyan" onclick="sampleGraph2()">📋 Sample Graph</button></div>
+<p id="spMsg"></p>
+<div class="info"><b>Dijkstra:</b> Negative weight nahi.<br><b>Bellman-Ford:</b> Negative bhi, O(VE).<br><b>Floyd:</b> Sab pairs, O(V³).</div>
+</div>
+<div class="glass"><h3>Shortest Path Visual</h3><canvas id="graphCanvasSP" width="560" height="380" style="width:100%;background:rgba(0,0,0,.3);border-radius:16px"></canvas><p id="spResult" class="log"></p></div>
+</div></div></section>
+
+<!-- GRAPH MST -->
+<section id="graphMST" class="page"><div class="wrap">
+<button class="btn-cyan" onclick="show('graph')">← Graphs</button><h1>🌲 Minimum Spanning Tree</h1>
+<div class="grid2 big">
+<div class="glass">
+<label>Algorithm</label>
+<select id="mstAlgo"><option value="kruskal">Kruskal</option><option value="prim">Prim</option></select>
+<label>Start Vertex (Prim)</label><input id="mstStart" value="A">
+<div class="row"><button class="btn" onclick="runMST()">▶ Run MST</button><button class="btn-cyan" onclick="sampleGraph2()">📋 Sample Graph</button></div>
+<p id="mstMsg"></p><div class="info">MST me edges = V-1, cycle nahi hota, total weight minimum hota hai.<br><b>Kruskal:</b> Edges sort karke.<br><b>Prim:</b> Ek node se barha kar.</div>
+</div>
+<div class="glass"><h3>MST Visual</h3><canvas id="graphCanvasMST" width="560" height="380" style="width:100%;background:rgba(0,0,0,.3);border-radius:16px"></canvas><p id="mstResult" class="log"></p></div>
+</div></div></section>
+
+<!-- GRAPH REPRESENTATION -->
+<section id="graphRepr" class="page"><div class="wrap">
+<button class="btn-cyan" onclick="show('graph')">← Graphs</button><h1>📋 Graph Representation</h1>
+<div class="grid2 big">
+<div class="glass">
+<label>Representation</label>
+<select id="reprType"><option value="matrix">Adjacency Matrix</option><option value="list">Adjacency List</option></select>
+<div class="row"><button class="btn" onclick="showGraphRepr()">Show</button><button class="btn-cyan" onclick="sampleGraph2()">📋 Sample Graph</button></div>
+<p id="reprMsg"></p><div class="info">Matrix O(V²), List O(V+E). Sparse graph ke liye List behtar hai.</div>
+</div>
+<div class="glass"><h3>Representation</h3><div id="reprBox" class="info"></div><p id="reprResult" class="log"></p></div>
+</div></div></section>
+
+<!-- GRAPH TOPO -->
+<section id="graphTopo" class="page"><div class="wrap">
+<button class="btn-cyan" onclick="show('graph')">← Graphs</button><h1>📐 Topological Sort</h1>
+<div class="grid2 big">
+<div class="glass">
+<label>Edges (Directed)</label><input id="topoEdges" value="A-B, A-C, B-D, C-D, D-E">
+<button class="btn full" onclick="runTopo()">▶ Run Topological Sort</button>
+<button class="btn-cyan full" onclick="sampleGraph2()">📋 Sample Graph</button>
+<p id="topoMsg"></p><div class="info">Topological Sort sirf DAG (Directed Acyclic Graph) par chalta hai.</div>
+</div>
+<div class="glass"><h3>Topo Order</h3><div id="topoBox" class="treebox"></div><p id="topoResult" class="log"></p></div>
+</div></div></section>
+
+<!-- HASHING -->
+<section id="hashing" class="page"><div class="wrap">
+<button class="btn-cyan" onclick="show('home')">← Dashboard</button><h1>#️⃣ Hashing</h1>
+<div class="grid2 big">
+<div class="glass">
+<label>Hash Function</label>
+<select id="hashFunc"><option value="division">Division: key % size</option><option value="multiplication">Multiplication</option><option value="folding">Folding</option></select>
+<label>Collision Handling</label>
+<select id="hashCollision"><option value="chaining">Chaining</option><option value="linear">Linear Probing</option><option value="quadratic">Quadratic Probing</option><option value="double">Double Hashing</option></select>
+<label>Table Size</label><input id="hashSize" type="number" value="10">
+<label>Key</label><input id="hashVal" type="number" placeholder="e.g. 25">
+<div class="row"><button class="btn" onclick="hashInsert()">Insert</button><button class="btn-cyan" onclick="hashSearch()">Search</button><button class="btn-cyan" onclick="hashDelete()">Delete</button><button class="btn-cyan" onclick="hashClear()">Clear</button></div>
+<label>✨ Bulk Insert</label><input id="hashBulk" value="25, 15, 35, 45, 55, 5">
+<button class="btn full" onclick="hashBulkInsert()">➕ Insert All</button>
+<button class="sample-btn" onclick="hashSample()">📋 Load Sample</button>
+<p id="hashMsg"></p><div class="info" id="hashInfo">Load Factor yahan ayega.</div>
+</div>
+<div class="glass"><h3>Hash Table Visual</h3><div id="hashBox"></div><p id="hashResult" class="log"></p></div>
+</div></div></section>
+
+<!-- SORTING -->
+<section id="sort" class="page"><div class="wrap">
+<button class="btn-cyan" onclick="show('home')">← Dashboard</button><h1>📊 Sorting</h1>
+<div class="grid2 big">
+<div class="glass">
+<label>Algorithm</label>
+<select id="soAlgo"><option value="bubble">Bubble Sort</option><option value="selection">Selection Sort</option><option value="insertion">Insertion Sort</option><option value="merge">Merge Sort</option><option value="quick">Quick Sort</option><option value="heap">Heap Sort</option></select>
+<label>Array</label><input id="soArr" value="45, 12, 78, 23, 5, 90">
+<label>Speed</label><input id="soSpeed" type="range" min="100" max="1000" value="500">
+<div class="row"><button class="btn" onclick="runSort()">▶ Sort</button><button class="btn-cyan" onclick="resetSort()">Reset</button><button class="btn-cyan" onclick="randomSort()">🎲 Random</button></div>
+<p id="soMsg"></p>
+<div class="stats"><div><b id="soComp">0</b>Comparisons</div><div><b id="soSwap">0</b>Swaps</div></div>
+<div class="info" id="soInfo"></div>
+</div>
+<div class="glass"><h3>Sorting Visual</h3><div id="soBars" class="bars"></div><p id="soResult" class="log"></p></div>
+</div></div></section>
+
+<!-- SEARCHING -->
+<section id="search" class="page"><div class="wrap">
+<button class="btn-cyan" onclick="show('home')">← Dashboard</button><h1>🔍 Searching</h1>
+<div class="grid2 big">
+<div class="glass">
+<label>Algorithm</label>
+<select id="sAlgo"><option value="linear">Linear Search</option><option value="binary">Binary Search</option></select>
+<label>Array</label><input id="sArr" value="10, 25, 40, 55, 70, 90">
+<label>Target</label><input id="sTarget" type="number" value="55">
+<div class="row"><button class="btn" onclick="runSearch()">▶ Search</button><button class="btn-cyan" onclick="resetSearch()">Reset</button></div>
+<p id="sMsg"></p><div class="info">Linear O(n) | Binary O(log n), sirf sorted array par.</div>
+</div>
+<div class="glass"><h3>Searching Visual</h3><div id="sBars" class="bars"></div><p id="sResult" class="log"></p></div>
+</div></div></section>
+
+<!-- RACE ARENA -->
+<section id="race" class="page"><div class="wrap">
+<button class="btn-cyan" onclick="show('home')">← Dashboard</button><h1>🏁 Race Arena</h1>
+<div class="glass">
+<label>Array</label><input id="rArr" value="64, 25, 12, 22, 11, 90, 45, 78">
+<div class="row"><button class="btn bigbtn" onclick="runRace()">▶ Start Race</button><button class="btn-cyan" onclick="randomRace()">🎲 Random</button></div>
+<p id="rMsg"></p>
+</div>
+<div class="grid2" style="margin-top:16px">
+<div class="glass"><h3>Bubble Sort</h3><div id="raceBubble" class="bars"></div><p class="log" id="raceBubbleMsg"></p></div>
+<div class="glass"><h3>Selection Sort</h3><div id="raceSelection" class="bars"></div><p class="log" id="raceSelectionMsg"></p></div>
+<div class="glass"><h3>Insertion Sort</h3><div id="raceInsertion" class="bars"></div><p class="log" id="raceInsertionMsg"></p></div>
+<div class="glass"><h3>Quick Sort</h3><div id="raceQuick" class="bars"></div><p class="log" id="raceQuickMsg"></p></div>
+</div>
+</div></section>
+
+<!-- LEARNING CENTER -->
+<section id="learn" class="page"><div class="wrap">
+<button class="btn-cyan" onclick="show('home')">← Dashboard</button><h1>🎓 Learning Center</h1>
+<div class="row" id="learnTabs">
+<button class="btn" onclick="setLearn('array')">Array</button>
+<button class="btn-cyan" onclick="setLearn('linked')">Linked List</button>
+<button class="btn-cyan" onclick="setLearn('stack')">Stack</button>
+<button class="btn-cyan" onclick="setLearn('queue')">Queue</button>
+<button class="btn-cyan" onclick="setLearn('tree')">Tree</button>
+<button class="btn-cyan" onclick="setLearn('graph')">Graph</button>
+<button class="btn-cyan" onclick="setLearn('hashing')">Hashing</button>
+<button class="btn-cyan" onclick="setLearn('sorting')">Sorting</button>
+<button class="btn-cyan" onclick="setLearn('searching')">Searching</button>
+</div>
+<div class="grid2" style="margin-top:16px">
+<div class="glass"><h2 id="learnTitle"></h2><div id="learnBody" class="info"></div><h3>💻 Code</h3><pre id="learnCode" class="log" style="white-space:pre-wrap"></pre></div>
+<div class="glass">
+<h3>⏱️ Complexity</h3><div id="learnComp"></div>
+<h3>❓ Quiz</h3><p id="quizQ"></p><div id="quizOpts"></div><p id="quizMsg"></p>
+<button class="btn full" onclick="nextQuiz()">Next Question →</button>
+</div>
+</div></div></section>
+
+<footer>
+  Made by <b>Fatima</b> • Fatima's Visuals • Data Structures & Algorithms
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
